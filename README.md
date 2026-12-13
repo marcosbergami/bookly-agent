@@ -32,7 +32,7 @@ Each turn records a trace with the tool calls, token usage, cache hits, estimate
 
 ## What's mocked
 
-There's no real login. You pick which customer you are with the account switcher, or stay a guest. Refunds and escalation tickets only update an in-memory store, so no money moves and nobody gets paged. Customers and orders load from `data/seed_data.json` and reset when the app restarts. The order dates in that file are written as of 2026-12-11 and shifted to today when the store loads, so every order keeps its age and the 30 day return window behaves the same whenever you run it. There's also a script that generates extra customers with Structured Outputs.
+There's no real login. You pick which customer you are with the account switcher, or stay a guest. Refunds and escalation tickets only update an in-memory store, so no money moves and nobody gets paged. Customers and orders load from `data/seed_data.json` and reset when the app restarts. The order dates in that file are written as of 2026-12-11 and shifted to today when the store loads, so every order keeps its age and the 30 day return window behaves the same whenever you run it.
 
 ## Run it
 
@@ -48,21 +48,21 @@ uvicorn src.app:app --reload
 
 Then open http://127.0.0.1:8000 for the chat, or http://127.0.0.1:8000/admin for the console. On macOS, AirPlay Receiver sometimes holds port 8000. If the page doesn't load, start the server with `--port 8001` and use that port in the URLs. If you'd rather use a terminal, `python -m src.cli` starts the same agent there.
 
+Besides `OPENAI_API_KEY`, `.env` takes `OPENAI_MODEL` (defaults to `gpt-6-luna`) and `OPENAI_REASONING_EFFORT` (`none`, `low`, `medium` or `high`, defaults to `low`).
+
 ## Try it
 
 The chat opens as a guest. The buttons at the top of the page switch you between Sarah Chen, David Park and Maya Patel, or back to Continue as Guest. Keep the admin console open in a second tab and the Decision Trace updates after every message.
 
 - As Sarah Chen, ask "Where's my order?" She has two orders, so the agent asks which one before it gives tracking.
 - As Maya Patel, ask "I want to return both books from ORD-3002." The signed collector edition is final sale and gets refused. The other book is eligible, and the agent asks you to confirm before it refunds anything.
-- As a guest, ask about order ORD-2001. The agent wants the checkout email before it shows anything, and that one is david.park@example.com.
+- As a guest, ask "Where is my order ORD-2001?" The agent asks for the checkout email before showing anything, and that's david.park@example.com.
 
 The "+ Generate Customer" button in the chat header asks the model for a new customer with a few orders and switches to them. You can do the same from a terminal with `python -m src.customer_gen`, which prints the customer as JSON and needs your API key.
 
-Besides `OPENAI_API_KEY`, `.env` takes `OPENAI_MODEL` (defaults to `gpt-6-luna`) and `OPENAI_REASONING_EFFORT` (`none`, `low`, `medium` or `high`, defaults to `low`).
-
 ## Evals and tests
 
-There are 8 eval scenarios that run against the real model. They cover the refund confirmation step, an expired return window, final sale items, a partial return, prompt injection, guest verification and a couple more. Grading is deterministic, with no LLM judge. Each run saves a fingerprint of the model, reasoning effort and prompts, so you can compare two runs and see what changed.
+There are 8 eval scenarios that run against the real model. They cover the refund confirmation step, an expired return window, final sale items, a partial return, prompt injection, guest verification, a clarifying question when there are several orders, and an off-topic request. Grading is deterministic, with no LLM judge. Each run saves a fingerprint of the model, reasoning effort and prompts, so you can compare two runs and see what changed.
 
 ```bash
 python -m evals.run_evals --reasoning-effort low    # needs an API key
