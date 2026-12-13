@@ -35,9 +35,9 @@
     }
   }
 
-  /** Tiny Markdown subset: **bold**, `code`, "- " / "1. " lists, headings, line breaks. HTML-escaped first. */
+  /** Tiny Markdown subset: **bold**, *italic*, `code`, "- " / "1. " lists, headings, line breaks. HTML-escaped first. */
   function renderMarkdown(src) {
-    const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*(?![\s*])([^*\n]*?[^\s*])\*(?!\*)/g, "$1<em>$2</em>");
     const out = [];
     let list = null;
     let para = [];

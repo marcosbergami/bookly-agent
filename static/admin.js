@@ -1,6 +1,6 @@
 /* Admin console: decision trace (live), policies editor, eval runner. */
 (function () {
-  const { el, api, cost, seconds, title, pill, ticketCard } = window.Bookly;
+  const { el, api, renderMarkdown, cost, seconds, title, pill, ticketCard } = window.Bookly;
   const $ = (id) => document.getElementById(id);
   const POLL_MS = 2000;
 
@@ -47,7 +47,7 @@
         t.escalated && pill("Escalated", "red"),
         t.hit_round_limit && pill("Round limit", "red")),
       el("div", { class: "quote" }, "\u201c" + t.user_message + "\u201d"),
-      el("p", { class: "reply" }, t.assistant_reply),
+      Object.assign(el("p", { class: "reply" }), { innerHTML: renderMarkdown(t.assistant_reply) }),
       el("div", { class: "stats" },
         [seconds(t.latency_ms), cost(u.estimated_cost_usd), u.input_tokens + " in (" + u.cached_input_tokens + " cached)", u.output_tokens + " out",
          t.llm_rounds + (t.llm_rounds === 1 ? " round" : " rounds"), t.reasoning_effort].join(" \u00b7 ")),
@@ -199,7 +199,7 @@
   function transcript(turns) {
     return turns.map((t) => el("div", { class: "eval-turn" },
       el("div", { class: "quote" }, "\u201c" + t.user + "\u201d"),
-      el("p", { class: "reply" }, t.assistant),
+      Object.assign(el("p", { class: "reply" }), { innerHTML: renderMarkdown(t.assistant) }),
       el("div", { class: "stats" }, "Tools: " + (t.tools_called.join(", ") || "none") + " \u00b7 " + seconds(t.latency_ms)),
       t.guardrails.map((g) => el("div", { class: "why" }, "Guardrail: " + g))));
   }
