@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookly Admin Console</title>
+  <link rel="stylesheet" href="/static/styles.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Bookly</a>
+    <nav class="view-switch" aria-label="View">
+      <a class="view-tab" href="/">Customer</a>
+      <a class="view-tab active" href="/admin" aria-current="page">Admin</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="pill" id="model">Live: gpt-6-luna</span>
+    <button class="btn" id="refresh">Refresh</button>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="trace" role="tab">Decision Trace</button>
+    <button class="tab" data-tab="policies" role="tab">Policies</button>
+    <button class="tab" data-tab="evals" role="tab">Evals</button>
+  </nav>
+  <main class="admin-main"><div class="admin-wrap">
+    <section class="panel" id="panel-trace"><div id="trace"></div></section>
+    <section class="panel" id="panel-policies" hidden>
+      <div class="policy-bar">
+        <select class="btn" id="policy-select" aria-label="Policy file"></select>
+        <button class="btn primary" id="policy-save">Save &amp; Reload</button>
+        <span class="status" id="policy-status"></span>
+      </div>
+      <textarea class="editor" id="policy-editor" spellcheck="false" aria-label="Policy Markdown"></textarea>
+    </section>
+    <section class="panel" id="panel-evals" hidden>
+      <div class="eval-bar">
+        <select class="btn" id="eval-model" aria-label="Eval model"></select>
+        <select class="btn" id="eval-effort" aria-label="Reasoning effort">
+          <option value="none">none</option>
+          <option value="low" selected>low</option>
+          <option value="medium">medium</option>
+        </select>
+        <button class="btn primary" id="eval-run">Run Evals</button>
+        <select class="btn" id="eval-compare" aria-label="Compare against baseline">
+          <option value="">No comparison</option>
+        </select>
+        <span class="status" id="eval-status"></span>
+        <div class="eval-progress" id="eval-progress" hidden><i id="eval-progress-fill"></i></div>
+      </div>
+      <div class="confirm" id="eval-confirm" hidden></div>
+      <div id="evals"></div>
+    </section>
+  </div></main>
+  <script src="/static/common.js?v=11"></script>
+  <script src="/static/admin.js?v=11"></script>
+</body>
+</html>

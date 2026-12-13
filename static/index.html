@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookly Support</title>
+  <link rel="stylesheet" href="/static/styles.css?v=11">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Bookly</a>
+    <nav class="view-switch" aria-label="View">
+      <a class="view-tab active" href="/" aria-current="page">Customer</a>
+      <a class="view-tab" href="/admin">Admin</a>
+    </nav>
+    <div class="spacer"></div>
+    <nav class="personas" id="personas" aria-label="Customer"></nav>
+    <button class="btn" id="generate">+ Generate Customer</button>
+    <button class="btn" id="reset">Reset Demo</button>
+    <button class="btn" id="toggle-orders">My Orders <span id="orders-count"></span></button>
+  </header>
+  <div class="layout">
+    <main class="chat">
+      <div class="messages" id="messages"><div class="thread" id="thread"></div></div>
+      <div class="composer">
+        <div class="composer-inner">
+          <div class="chips" id="chips"></div>
+          <form class="inputbar" id="form">
+            <textarea id="input" rows="1" placeholder="Message Bookly support" aria-label="Message"></textarea>
+            <button class="btn primary" id="send" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <aside class="drawer" id="drawer" aria-label="My Orders"></aside>
+  </div>
+  <script src="/static/common.js?v=11"></script>
+  <script src="/static/customer.js?v=11"></script>
+</body>
+</html>

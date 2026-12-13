@@ -1,0 +1,169 @@
+{
+  "_comment": "Mock Bookly database. Dates are relative to 2026-12-11. Customer IDs are opaque (CUST-XXXX). Order totals are merchandise totals (sum of line items) and exclude shipping and tax. The app keeps changes in memory and never writes to this file.",
+  "customers": [
+    {
+      "customer_id": "CUST-1001",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@example.com"
+    },
+    {
+      "customer_id": "CUST-1002",
+      "name": "David Park",
+      "email": "david.park@example.com"
+    },
+    {
+      "customer_id": "CUST-1003",
+      "name": "Maya Patel",
+      "email": "maya.patel@example.com"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-1001",
+      "customer_id": "CUST-1001",
+      "status": "shipped",
+      "placed_at": "2026-12-08",
+      "shipped_at": "2026-12-09",
+      "delivered_at": null,
+      "estimated_delivery": "2026-12-14",
+      "shipping_method": "standard",
+      "carrier": "UPS",
+      "tracking_number": "1Z4X82W10395174826",
+      "items": [
+        {
+          "item_id": "ITEM-101",
+          "sku": "BK-PHM-PB",
+          "title": "Project Hail Mary",
+          "author": "Andy Weir",
+          "format": "paperback",
+          "unit_price": 18.99,
+          "quantity": 1,
+          "is_final_sale": false
+        },
+        {
+          "item_id": "ITEM-102",
+          "sku": "BK-TPP-PB",
+          "title": "The Pragmatic Programmer",
+          "author": "David Thomas and Andrew Hunt",
+          "format": "paperback",
+          "unit_price": 39.99,
+          "quantity": 1,
+          "is_final_sale": false
+        }
+      ],
+      "total": 58.98
+    },
+    {
+      "order_id": "ORD-1002",
+      "customer_id": "CUST-1001",
+      "status": "delivered",
+      "placed_at": "2026-11-29",
+      "shipped_at": "2026-11-30",
+      "delivered_at": "2026-12-03",
+      "estimated_delivery": "2026-12-03",
+      "shipping_method": "standard",
+      "carrier": "USPS",
+      "tracking_number": "9405503699300128475631",
+      "items": [
+        {
+          "item_id": "ITEM-103",
+          "sku": "BK-DDIA-PB",
+          "title": "Designing Data-Intensive Applications",
+          "author": "Martin Kleppmann",
+          "format": "paperback",
+          "unit_price": 48,
+          "quantity": 1,
+          "is_final_sale": false
+        }
+      ],
+      "total": 48
+    },
+    {
+      "order_id": "ORD-2001",
+      "customer_id": "CUST-1002",
+      "status": "delivered",
+      "placed_at": "2026-11-27",
+      "shipped_at": "2026-11-28",
+      "delivered_at": "2026-12-01",
+      "estimated_delivery": "2026-12-01",
+      "shipping_method": "standard",
+      "carrier": "UPS",
+      "tracking_number": "1Z4X82W10326489017",
+      "items": [
+        {
+          "item_id": "ITEM-104",
+          "sku": "BK-AH-HC",
+          "title": "Atomic Habits",
+          "author": "James Clear",
+          "format": "hardcover",
+          "unit_price": 24,
+          "quantity": 1,
+          "is_final_sale": false
+        }
+      ],
+      "total": 24
+    },
+    {
+      "order_id": "ORD-3001",
+      "customer_id": "CUST-1003",
+      "status": "delivered",
+      "placed_at": "2026-10-22",
+      "shipped_at": "2026-10-23",
+      "delivered_at": "2026-10-27",
+      "estimated_delivery": "2026-10-27",
+      "shipping_method": "standard",
+      "carrier": "USPS",
+      "tracking_number": "9405503699300183206455",
+      "items": [
+        {
+          "item_id": "ITEM-105",
+          "sku": "BK-DUNE-PB",
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "format": "paperback",
+          "unit_price": 22,
+          "quantity": 1,
+          "is_final_sale": false
+        }
+      ],
+      "total": 22
+    },
+    {
+      "order_id": "ORD-3002",
+      "customer_id": "CUST-1003",
+      "status": "delivered",
+      "placed_at": "2026-12-02",
+      "shipped_at": "2026-12-03",
+      "delivered_at": "2026-12-06",
+      "estimated_delivery": "2026-12-05",
+      "shipping_method": "express",
+      "carrier": "FedEx",
+      "tracking_number": "784529106638",
+      "items": [
+        {
+          "item_id": "ITEM-106",
+          "sku": "BK-NOTW-SC",
+          "title": "The Name of the Wind (Signed Collector Edition)",
+          "author": "Patrick Rothfuss",
+          "format": "signed_collector",
+          "unit_price": 120,
+          "quantity": 1,
+          "is_final_sale": true
+        },
+        {
+          "item_id": "ITEM-107",
+          "sku": "BK-TWMF-PB",
+          "title": "The Wise Man's Fear",
+          "author": "Patrick Rothfuss",
+          "format": "paperback",
+          "unit_price": 28,
+          "quantity": 1,
+          "is_final_sale": false
+        }
+      ],
+      "total": 148
+    }
+  ],
+  "returns": [],
+  "escalations": []
+}
