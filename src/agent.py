@@ -67,7 +67,7 @@ class BooklyAgent:
         self._client = client
         self.model = resolve_model(model)
         self.reasoning_effort = resolve_reasoning_effort(reasoning_effort)
-        self.today = today or date.today()
+        self.today = today or store.today
         if max_tool_rounds < 1:
             raise ValueError("max_tool_rounds must be at least 1.")
         self.max_tool_rounds = max_tool_rounds

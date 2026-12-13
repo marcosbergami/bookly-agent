@@ -25,7 +25,7 @@ WISE_MANS_FEAR = "ITEM-107"  # The Wise Man's Fear, returnable, 28.00
 
 @pytest.fixture
 def store() -> BooklyStore:
-    return BooklyStore()
+    return BooklyStore(today=TODAY)
 
 
 class FakeStructuredOutputClient:

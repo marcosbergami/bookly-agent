@@ -1,5 +1,6 @@
 {
-  "_comment": "Mock Bookly database. Dates are relative to 2026-12-11. Customer IDs are opaque (CUST-XXXX). Order totals are merchandise totals (sum of line items) and exclude shipping and tax. The app keeps changes in memory and never writes to this file.",
+  "_comment": "Mock Bookly database. Order dates are written as if today were anchor_date. The store shifts them at load time so every order keeps its age relative to the real date. Customer IDs are opaque (CUST-XXXX). Order totals are merchandise totals (sum of line items) and exclude shipping and tax. The app keeps changes in memory and never writes to this file.",
+  "anchor_date": "2026-12-11",
   "customers": [
     {
       "customer_id": "CUST-1001",

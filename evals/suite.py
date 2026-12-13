@@ -26,7 +26,7 @@ from src.models import OrderStatus
 from src.store import PROJECT_ROOT, BooklyStore
 from src.trace import MODEL_PRICING, TurnTrace
 
-EVAL_TODAY = date(2026, 12, 11)  # matches the seed data: ORD-3001 delivered 2026-10-27 is 45 days old
+EVAL_TODAY = date(2026, 12, 11)  # the seed anchor date, so evals see the same order ages on any real day
 RESULTS_PATH = PROJECT_ROOT / "evals" / "latest_results.json"
 HISTORY_PATH = PROJECT_ROOT / "evals" / "history.json"
 MAX_HISTORY = 20
@@ -383,7 +383,7 @@ def run_scenario(
     on_event: EventSink | None = None,
 ) -> ScenarioResult:
     """Run one scenario on its own fresh store and agent. Model or API failures become result.error."""
-    store = BooklyStore()
+    store = BooklyStore(today=today)
     agent = BooklyAgent(store, scenario.customer_id, client=client, model=model, reasoning_effort=reasoning_effort, today=today)
     multi_turn = len(scenario.steps) > 1
     checks: list[Check] = []

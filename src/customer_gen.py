@@ -163,7 +163,7 @@ def normalize_bundle(
     given) the name and email. Ids are reassigned, totals recomputed, statuses limited to
     processing, shipped, or delivered, and dates made consistent with the status.
     """
-    today = today or date.today()
+    today = today or store.today
     rng = rng or random.Random()
 
     customer_id = _next_customer_id(store)
@@ -268,7 +268,7 @@ def generate_customer(
     keeps reusing the same names. seed makes that Python-side randomness repeatable.
     """
     load_dotenv()
-    today = today or date.today()
+    today = today or store.today
     rng = random.Random(seed)
 
     if client is None:

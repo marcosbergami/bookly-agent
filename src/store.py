@@ -8,20 +8,42 @@ from __future__ import annotations
 
 import copy
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 from src.models import Customer, EscalationRecord, Order, OrderStatus, ReturnRecord
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SEED_PATH = PROJECT_ROOT / "data" / "seed_data.json"
+ORDER_DATE_FIELDS = ("placed_at", "shipped_at", "delivered_at", "estimated_delivery")
 
 
 def _normalize_id(value: str | None) -> str:
     return value.strip().upper() if isinstance(value, str) else ""
 
 
+def _shift_order_dates(seed: dict, today: date) -> None:
+    """Move every order date so the seed's anchor_date lands on today.
+
+    The seed file is written as if today were its anchor_date. Shifting by the same number of
+    days keeps each order's age, so an order delivered 5 days before the anchor is always 5 days
+    old, and a shipped order's estimated delivery stays in the future.
+    """
+    anchor = seed.get("anchor_date")
+    if not anchor:
+        return
+    delta = today - date.fromisoformat(anchor)
+    for order in seed.get("orders", []):
+        for field in ORDER_DATE_FIELDS:
+            if order.get(field):
+                order[field] = (date.fromisoformat(order[field]) + delta).isoformat()
+
+
 class BooklyStore:
-    def __init__(self, seed_path: str | Path | None = None, data: dict | None = None):
+    """today is the day the seed is lined up with (default: the real date when the store is built)."""
+
+    def __init__(self, seed_path: str | Path | None = None, data: dict | None = None, today: date | None = None):
+        self.today = today or date.today()
         if data is not None:
             self._seed = copy.deepcopy(data)
         else:
@@ -31,6 +53,7 @@ class BooklyStore:
 
     def _load_from_seed(self) -> None:
         seed = copy.deepcopy(self._seed)
+        _shift_order_dates(seed, self.today)
         self._customers: dict[str, Customer] = {}
         for c in seed.get("customers", []):
             customer = Customer.model_validate(c)

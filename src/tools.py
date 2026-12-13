@@ -302,7 +302,7 @@ def _evaluate_return(
     today: date | None,
 ) -> tuple[ReturnEligibilityResult | None, dict[str, Any] | None]:
     """Order-level gates first (ownership, delivered, return window), then each item for already returned and final sale."""
-    today = today or date.today()
+    today = today or store.today
     order, error = _resolve_owned_order(store, customer_id, order_id)
     if error:
         return None, error

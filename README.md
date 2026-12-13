@@ -30,7 +30,7 @@ Each turn records a trace with the tool calls, token usage, cache hits, estimate
 
 ## What's mocked
 
-There's no real login. You pick which customer you are with the account switcher, or stay a guest. Refunds and escalation tickets only update an in-memory store, so no money moves and nobody gets paged. Customers and orders load from `data/seed_data.json` and reset when the app restarts. There's also a script that generates extra customers with Structured Outputs.
+There's no real login. You pick which customer you are with the account switcher, or stay a guest. Refunds and escalation tickets only update an in-memory store, so no money moves and nobody gets paged. Customers and orders load from `data/seed_data.json` and reset when the app restarts. The order dates in that file are written as of 2026-12-11 and shifted to today when the store loads, so every order keeps its age and the 30 day return window behaves the same whenever you run it. There's also a script that generates extra customers with Structured Outputs.
 
 ## Run it
 

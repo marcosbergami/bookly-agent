@@ -86,8 +86,8 @@ class DemoSession:
 
     def __init__(self, client_factory: Callable[[], Any] | None, today: date | None):
         self.client_factory = client_factory
-        self.today = today
-        self.store = BooklyStore()
+        self.today = today or date.today()
+        self.store = BooklyStore(today=self.today)
         self.lock = threading.RLock()
         self.agent = self._new_agent(None)
 

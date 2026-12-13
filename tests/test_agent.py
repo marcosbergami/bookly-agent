@@ -31,7 +31,7 @@ SARAH, DAVID, MAYA = "CUST-1001", "CUST-1002", "CUST-1003"
 
 @pytest.fixture
 def store() -> BooklyStore:
-    return BooklyStore()
+    return BooklyStore(today=TODAY)
 
 
 def make_agent(store, customer_id, script, **kwargs) -> tuple[BooklyAgent, FakeClient]:
@@ -330,7 +330,7 @@ def test_real_sdk_round_trip_over_mock_transport():
         http_client=httpx.Client(transport=httpx.MockTransport(handler)),
         max_retries=0,
     )
-    trace = BooklyAgent(BooklyStore(), DAVID, client=client, today=TODAY, model="gpt-6-luna").send("What orders do I have?")
+    trace = BooklyAgent(BooklyStore(today=TODAY), DAVID, client=client, today=TODAY, model="gpt-6-luna").send("What orders do I have?")
 
     assert trace.assistant_reply == "You have one order."
     assert trace.usage.cached_input_tokens == 1024 and trace.usage.input_tokens == 1800
