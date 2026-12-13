@@ -129,6 +129,9 @@ def _call_structured_outputs(
     return parsed
 
 
+CUSTOMER_ID_PATTERN = r"CUST-(\d+)"
+
+
 def _next_number(ids: Any, pattern: str, floor: int) -> int:
     numbers = [int(m.group(1)) for value in ids if (m := re.fullmatch(pattern, value))]
     return max([floor, *numbers]) + 1
@@ -136,7 +139,7 @@ def _next_number(ids: Any, pattern: str, floor: int) -> int:
 
 def _next_customer_id(store: BooklyStore) -> str:
     """One more than the highest existing CUST number, so ids never collide and carry no PII."""
-    return f"CUST-{_next_number(store.customers, r'CUST-(\d+)', 1000)}"
+    return f"CUST-{_next_number(store.customers, CUSTOMER_ID_PATTERN, 1000)}"
 
 
 def _tracking_number(carrier: str, rng: random.Random) -> str:

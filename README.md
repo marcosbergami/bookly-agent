@@ -34,8 +34,10 @@ There's no real login. You pick which customer you are with the account switcher
 
 ## Run it
 
+You need Python 3.12 or newer. The steps below use [uv](https://docs.astral.sh/uv/), which can fetch the right Python for you.
+
 ```bash
-uv venv
+uv venv --python 3.12
 source .venv/bin/activate
 uv pip install -r requirements.txt
 cp .env.example .env    # then add your OPENAI_API_KEY
