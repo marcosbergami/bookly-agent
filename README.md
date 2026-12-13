@@ -1,5 +1,7 @@
 # Bookly Support Agent
 
+[![CI](https://github.com/marcosbergami/bookly-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/marcosbergami/bookly-agent/actions/workflows/ci.yml)
+
 A customer support agent for Bookly, a made-up online bookstore. Customers can ask where their order is, start a return, or get help with shipping and account questions like password resets. When something is out of its hands, it escalates to a person. The agent calls the OpenAI Responses API directly and doesn't use an agent framework.
 
 The model handles the conversation and decides which tool to call. The store's rules are checked in plain Python, things like who owns an order, the 30 day return window, final sale items, and whether the customer actually confirmed a refund. A clever prompt can't get around them.
@@ -34,7 +36,7 @@ There's no real login. You pick which customer you are with the account switcher
 
 ## Run it
 
-You need Python 3.12 or newer. The steps below use [uv](https://docs.astral.sh/uv/), which can fetch the right Python for you.
+You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/), which can fetch the right Python for you. If you don't have uv yet, install it with `curl -LsSf https://astral.sh/uv/install.sh | sh` or `brew install uv`.
 
 ```bash
 uv venv --python 3.12
@@ -44,7 +46,17 @@ cp .env.example .env    # then add your OPENAI_API_KEY
 uvicorn src.app:app --reload
 ```
 
-Then open http://127.0.0.1:8000 for the chat, or http://127.0.0.1:8000/admin for the console. If you'd rather use a terminal, `python -m src.cli` starts the same agent there.
+Then open http://127.0.0.1:8000 for the chat, or http://127.0.0.1:8000/admin for the console. On macOS, AirPlay Receiver sometimes holds port 8000. If the page doesn't load, start the server with `--port 8001` and use that port in the URLs. If you'd rather use a terminal, `python -m src.cli` starts the same agent there.
+
+## Try it
+
+The chat opens as a guest. The buttons at the top of the page switch you between Sarah Chen, David Park and Maya Patel, or back to Continue as Guest. Keep the admin console open in a second tab and the Decision Trace updates after every message.
+
+- As Sarah Chen, ask "Where's my order?" She has two orders, so the agent asks which one before it gives tracking.
+- As Maya Patel, ask "I want to return both books from ORD-3002." The signed collector edition is final sale and gets refused. The other book is eligible, and the agent asks you to confirm before it refunds anything.
+- As a guest, ask about order ORD-2001. The agent wants the checkout email before it shows anything, and that one is david.park@example.com.
+
+The "+ Generate Customer" button in the chat header asks the model for a new customer with a few orders and switches to them. You can do the same from a terminal with `python -m src.customer_gen`, which prints the customer as JSON and needs your API key.
 
 Besides `OPENAI_API_KEY`, `.env` takes `OPENAI_MODEL` (defaults to `gpt-6-luna`) and `OPENAI_REASONING_EFFORT` (`none`, `low`, `medium` or `high`, defaults to `low`).
 
