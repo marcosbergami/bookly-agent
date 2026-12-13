@@ -83,3 +83,7 @@ data/      seed customers and orders
 static/    customer and admin pages (plain HTML, CSS and JS)
 tests/     pytest suite and the fake OpenAI client
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
